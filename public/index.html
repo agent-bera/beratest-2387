@@ -1,0 +1,230 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BeraTest — Live Code Playground</title> <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)"> <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin> <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap)" rel="stylesheet"> <style> :root{ --bg:#0b1120; --surface:#111827; --surface-2:#1e293b; --border:#283548; --text:#f1f5f9; --muted:#94a3b8; --accent:#22c55e; --accent-hover:#16a34a; --accent-soft:rgba(34,197,94,.14); --danger:#ef4444; --sans:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; } *{box-sizing:border-box;margin:0;padding:0} body{ background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5; min-height:100vh; } header{ background:var(--surface); border-bottom:1px solid var(--border); padding:.85rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; position:sticky; top:0; z-index:20; } .brand{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.15rem;letter-spacing:-.02em} .brand-badge{ background:var(--accent-soft); color:var(--accent); border:1px solid rgba(34,197,94,.35); font-family:var(--mono); font-size:.72rem; padding:.15rem .45rem; border-radius:999px; } .header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;font-size:.85rem} .status-pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .65rem; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); font-family:var(--mono); font-size:.75rem; } .status-dot{width:8px;height:8px;border-radius:50%;background:var(--muted)} .status-pill.online .status-dot{background:var(--accent);box-shadow:0 0 8px var(--accent)} .status-pill.offline .status-dot{background:var(--danger)} .auth-bar{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted)} .auth-bar strong{color:var(--text)} main{max-width:1440px;margin:0 auto;padding:1.25rem;display:flex;flex-direction:column;gap:1.5rem} .workspace{display:grid;grid-template-columns:1fr;gap:1rem} @media(min-width:960px){ .workspace{grid-template-columns:1.1fr .9fr;align-items:stretch} } .panel{ background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; } .panel-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; padding:.7rem 1rem; background:var(--surface-2); border-bottom:1px solid var(--border); } .panel-title{font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:.5rem} .panes{display:grid;grid-template-columns:1fr;gap:.75rem;padding:.85rem} @media(min-width:680px){ .panes{grid-template-columns:repeat(3,1fr)} } .code-pane{display:flex;flex-direction:column;gap:.35rem} .code-pane label{ font-family:var(--mono); font-size:.75rem; color:var(--accent); font-weight:600; text-transform:uppercase; letter-spacing:.04em; } textarea.code-input{ width:100%; min-height:230px; background:#070c16; color:#e2e8f0; border:1px solid var(--border); border-radius:8px; padding:.65rem; font-family:var(--mono); font-size:.8rem; line-height:1.45; resize:vertical; } textarea.code-input:focus,.field input:focus,.field textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); } .save-bar{ display:flex; flex-wrap:wrap; gap:.5rem; padding:0 .85rem .85rem; align-items:center; } .save-bar input{ flex:1 1 200px; background:#070c16; color:var(--text); border:1px solid var(--border); border-radius:7px; padding:.5rem .7rem; font-size:.85rem; } iframe.preview-frame{ width:100%; flex:1; min-height:360px; border:0; background:#ffffff; } button{ font-family:var(--sans); font-weight:600; font-size:.84rem; border-radius:7px; border:1px solid transparent; cursor:pointer; padding:.48rem .85rem; transition:background .15s,border-color .15s,opacity .15s; } .btn-run{background:var(--accent);color:#052e16;font-weight:700;padding:.55rem 1.1rem} .btn-run:hover{background:var(--accent-hover);color:#fff} .btn-primary{background:var(--accent-soft);color:var(--accent);border-color:rgba(34,197,94,.4)} .btn-primary:hover{background:var(--accent);color:#052e16} .btn-secondary{background:var(--surface-2);color:var(--text);border-color:var(--border)} .btn-secondary:hover{border-color:var(--muted)} .btn-danger{background:rgba(239,68,68,.14);color:#fca5a5;border-color:rgba(239,68,68,.35);padding:.3rem .6rem;font-size:.76rem} .btn-danger:hover{background:var(--danger);color:#fff} .grid-2{display:grid;grid-template-columns:1fr;gap:1rem} @media(min-width:860px){.grid-2{grid-template-columns:1fr 1fr}} .card-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.85rem} .card-section h2{font-size:1rem;font-weight:600} .card-section p.sub{font-size:.82rem;color:var(--muted)} .list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem} .item-card{ background:#0c1424; border:1px solid var(--border); border-radius:8px; padding:.75rem; display:flex; flex-direction:column; gap:.45rem; } .item-title{font-weight:600;font-size:.9rem;color:var(--text);cursor:pointer} .item-title:hover{color:var(--accent)} .item-meta{font-family:var(--mono);font-size:.73rem;color:var(--muted);word-break:break-all} .item-actions{display:flex;gap:.4rem;margin-top:auto;padding-top:.35rem} form.stack{display:flex;flex-direction:column;gap:.65rem} .field{display:flex;flex-direction:column;gap:.25rem} .field label{font-size:.78rem;color:var(--muted);font-weight:500} .field input,.field textarea{ background:#070c16; color:var(--text); border:1px solid var(--border); border-radius:7px; padding:.48rem .68rem; font-size:.85rem; font-family:var(--sans); } .feedback{font-size:.8rem;min-height:1.1rem;font-family:var(--mono)} .feedback.ok{color:var(--accent)} .feedback.err{color:#fca5a5} </style> </head> <body> <header> <div class="brand"> <span>BeraTest</span> <span class="brand-badge">PLAYGROUND</span> </div> <div class="header-meta"> <div id="healthBadge" class="status-pill" data-bera-health> <span class="status-dot"></span> <span id="healthText">Checking API...</span> </div> <div class="auth-bar" data-bera-auth-status> <span id="authState">Signed out</span> <button type="button" id="logoutBtn" class="btn-secondary" style="display:none;padding:.25rem .6rem;font-size:.75rem">Log out</button> </div> </div> </header> <main> <section class="workspace"> <div class="panel"> <div class="panel-head"> <div class="panel-title">Code Editor</div> <button type="button" id="runBtn" class="btn-run">Run Preview</button> </div> <div class="panes"> <div class="code-pane"> <label for="htmlCode">HTML</label> <textarea id="htmlCode" class="code-input" spellcheck="false"><div class="box"> <h2>Hello BeraTest</h2> <p>Edit HTML, CSS, or JS and hit <strong>Run Preview</strong>.</p> <button id="pingBtn">Test JS</button> <span id="out"></span> </div></textarea> </div> <div class="code-pane"> <label for="cssCode">CSS</label> <textarea id="cssCode" class="code-input" spellcheck="false">body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;display:grid;place-items:center;min-height:100vh;margin:0} .box{background:#1e293b;border:1px solid #334155;padding:1.5rem;border-radius:12px;max-width:360px} h2{color:#4ade80;margin-top:0} button{background:#22c55e;color:#052e16;border:0;padding:.45rem .8rem;border-radius:6px;font-weight:700;cursor:pointer} #out{margin-left:.5rem;color:#86efac;font-family:monospace}</textarea> </div> <div class="code-pane"> <label for="jsCode">JS</label> <textarea id="jsCode" class="code-input" spellcheck="false">let count = 0; document.getElementById('pingBtn')?.addEventListener('click', () => { count += 1; document.getElementById('out').textContent = `Clicks: ${count}`; });</textarea> </div> </div> <form id="snippetForm" class="save-bar" data-bera-form="snippets"> <input type="text" id="snippetTitle" name="title" placeholder="Snippet title (e.g. Green Card Counter)" required> <button type="submit" class="btn-primary">Save Snippet</button> <div id="snippetMsg" class="feedback" style="flex-basis:100%"></div> </form> </div> <div class="panel"> <div class="panel-head"> <div class="panel-title">Live Preview</div> <span style="font-size:.75rem;color:var(--muted);font-family:var(--mono)">sandboxed iframe</span> </div> <iframe id="previewFrame" class="preview-frame" title="Live Code Preview" sandbox="allow-scripts"></iframe> </div> </section> <section class="card-section"> <div> <h2>My Snippets</h2> <p class="sub">Click a snippet title or Load to open it in the editor, or Delete to remove it.</p> </div> <div id="snippetsList" class="list-grid" data-bera-list="snippets"></div> </section> <section class="grid-2"> <div class="card-section"> <h2>Register Account</h2> <form id="registerForm" class="stack" data-bera-form="register"> <div class="field"> <label for="regName">Name</label> <input id="regName" name="name" type="text" required placeholder="Alex Rivera"> </div> <div class="field"> <label for="regEmail">Email</label> <input id="regEmail" name="email" type="email" required placeholder="alex@example.com"> </div> <div class="field"> <label for="regPassword">Password</label> <input id="regPassword" name="password" type="password" required placeholder="••••••••"> </div> <div class="field"> <label for="regPhone">Phone</label> <input id="regPhone" name="phone" type="tel" required placeholder="+1 555 019 2834"> </div> <button type="submit" class="btn-primary">Register</button> <div id="registerMsg" class="feedback"></div> </form> </div> <div class="card-section"> <h2>Log In</h2> <form id="loginForm" class="stack" data-bera-form="login"> <div class="field"> <label for="loginEmail">Email</label> <input id="loginEmail" name="email" type="email" required placeholder="alex@example.com"> </div> <div class="field"> <label for="loginPassword">Password</label> <input id="loginPassword" name="password" type="password" required placeholder="••••••••"> </div> <button type="submit" class="btn-primary">Log In</button> <div id="loginMsg" class="feedback"></div> </form> </div> </section> <section class="grid-2"> <div class="card-section"> <h2>Feedback &amp; Enquiries</h2> <form id="enquiryForm" class="stack" data-bera-form="enquiries"> <div class="field"> <label for="enqName">Name</label> <input id="enqName" name="name" type="text" required placeholder="Jordan Lee"> </div> <div class="field"> <label for="enqPhone">Phone</label> <input id="enqPhone" name="phone" type="tel" required placeholder="+1 555 014 8820"> </div> <div class="field"> <label for="enqMessage">Message</label> <textarea id="enqMessage" name="message" rows="3" required placeholder="Share feedback or ask about BeraTest..."></textarea> </div> <button type="submit" class="btn-primary">Send Enquiry</button> <div id="enquiryMsg" class="feedback"></div> </form> </div> <div class="card-section" style="gap:1rem"> <div> <h2>Recent Enquiries</h2> <div id="enquiriesList" class="list-grid" data-bera-list="enquiries"></div> </div> <div> <h2>Registered Users</h2> <div id="usersList" class="list-grid" data-bera-list="users"></div> </div> </div> </section> </main> <script> const htmlEl = document.getElementById('htmlCode'); const cssEl = document.getElementById('cssCode'); const jsEl = document.getElementById('jsCode'); const frameEl = document.getElementById('previewFrame'); const snippetTitleEl = document.getElementById('snippetTitle'); const authStateEl = document.getElementById('authState'); const logoutBtn = document.getElementById('logoutBtn'); let currentUser = null; function setFeedback(el, msg, ok = true) { if (!el) return; el.textContent = msg; el.className = `feedback ${ok ? 'ok' : 'err'}`; } function setSignedInUser(user) { currentUser = user || null; if (currentUser) { const label = currentUser.name || currentUser.email || 'Developer'; authStateEl.innerHTML = `Signed in as <strong>${escapeHtml(label)}</strong>`; logoutBtn.style.display = 'inline-block'; } else { authStateEl.textContent = 'Signed out'; logoutBtn.style.display = 'none'; } } function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); } function runPreview() { const doc = `<!DOCTYPE html><html><head><style>${cssEl.value}</style></head><body>${htmlEl.value}<script>${jsEl.value}<\/script></body></html>`; frameEl.srcdoc = doc; } async function api(path, opts = {}) { const res = await fetch(path, { headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }, ...opts }); let data = null; try { data = await res.json(); } catch (_) {} if (!res.ok) { throw new Error((data && (data.error || data.message)) || `Request failed (${res.status})`); } return data; } async function checkHealth() { const badge = document.getElementById('healthBadge'); const text = document.getElementById('healthText'); try { await fetch('api/health'); badge.className = 'status-pill online'; text.textContent = 'API online'; } catch (_) { badge.className = 'status-pill offline'; text.textContent = 'API offline'; } } function normalizeList(payload) { if (Array.isArray(payload)) return payload; if (payload && Array.isArray(payload.data)) return payload.data; if (payload && Array.isArray(payload.items)) return payload.items; return []; } async function loadSnippets() { const box = document.getElementById('snippetsList'); try { const items = normalizeList(await api('api/snippets')); if (!items.length) { box.innerHTML = '<div class="item-meta">No saved snippets yet.</div>'; return; } box.innerHTML = items.map(s => { const id = s.id ?? ''; return `<div class="item-card"> <div class="item-title" data-load-id="${escapeHtml(id)}">${escapeHtml(s.title || `Snippet #${id}`)}</div> <div class="item-meta">${escapeHtml(s.ownerEmail || 'anonymous')} · #${escapeHtml(id)}</div> <div class="item-actions"> <button type="button" class="btn-secondary" data-load-id="${escapeHtml(id)}">Load</button> <button type="button" class="btn-danger" data-del-snippet="${escapeHtml(id)}">Delete</button> </div> </div>`; }).join(''); } catch (err) { box.innerHTML = `<div class="feedback err">${escapeHtml(err.message)}</div>`; } } async function loadEnquiries() { const box = document.getElementById('enquiriesList'); try { const items = normalizeList(await api('api/enquiries')); if (!items.length) { box.innerHTML = '<div class="item-meta">No enquiries yet.</div>'; return; } box.innerHTML = items.map(e => `<div class="item-card"> <div class="item-title">${escapeHtml(e.name || 'Enquiry')}</div> <div class="item-meta">${escapeHtml(e.phone || '')}</div> <div style="font-size:.82rem">${escapeHtml(e.message || '')}</div> </div>`).join(''); } catch (err) { box.innerHTML = `<div class="feedback err">${escapeHtml(err.message)}</div>`; } } async function loadUsers() { const box = document.getElementById('usersList'); try { const items = normalizeList(await api('api/users')); if (!items.length) { box.innerHTML = '<div class="item-meta">No registered users yet.</div>'; return; } box.innerHTML = items.map(u => `<div class="item-card"> <div class="item-title">${escapeHtml(u.name || u.email || 'User')}</div> <div class="item-meta">${escapeHtml(u.email || '')} · ${escapeHtml(u.phone || '')}</div> </div>`).join(''); } catch (err) { box.innerHTML = `<div class="feedback err">${escapeHtml(err.message)}</div>`; } } document.getElementById('runBtn').addEventListener('click', runPreview); document.getElementById('snippetForm').addEventListener('submit', async e => { e.preventDefault(); const msgEl = document.getElementById('snippetMsg'); try { const payload = { title: snippetTitleEl.value.trim(), html: htmlEl.value, css: cssEl.value, js: jsEl.value, ownerEmail: currentUser?.email || '' }; await api('api/snippets', { method: 'POST', body: JSON.stringify(payload) }); setFeedback(msgEl, 'Snippet saved.', true); snippetTitleEl.value = ''; await loadSnippets(); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.getElementById('snippetsList').addEventListener('click', async e => { const loadId = e.target.getAttribute('data-load-id'); const delId = e.target.getAttribute('data-del-snippet'); const msgEl = document.getElementById('snippetMsg'); if (loadId) { try { const s = await api(`api/snippets/${encodeURIComponent(loadId)}`); const item = s.data || s; snippetTitleEl.value = item.title || ''; htmlEl.value = item.html ?? ''; cssEl.value = item.css ?? ''; jsEl.value = item.js ?? ''; runPreview(); setFeedback(msgEl, `Loaded "${item.title || 'Snippet'}".`, true); } catch (err) { setFeedback(msgEl, err.message, false); } } else if (delId) { try { await api(`api/snippets/${encodeURIComponent(delId)}`, { method: 'DELETE' }); setFeedback(msgEl, 'Snippet deleted.', true); await loadSnippets(); } catch (err) { setFeedback(msgEl, err.message, false); } } }); document.getElementById('registerForm').addEventListener('submit', async e => { e.preventDefault(); const msgEl = document.getElementById('registerMsg'); const fd = new FormData(e.target); try { const res = await api('api/users', { method: 'POST', body: JSON.stringify(Object.fromEntries(fd.entries())) }); const user = res.user || res.data || res; setFeedback(msgEl, 'Account registered.', true); if (user && (user.email || user.name)) setSignedInUser(user); e.target.reset(); await loadUsers(); } catch (err) { setFeedback(msgEl, err.message, false); } }); document.getElementById('loginForm').addEventListener('submit', async e => { e.preventDefault(); const msgEl = document.getElementById('loginMsg'); const fd = new FormData(e.target); try { const res = await api('api/users/login', { method: 'POST', body: JSON.stringify(Object.fromEntries(fd.entries())) }); const user = res.user || res.data || { email: fd.get('email'), name: res.name }; setSignedInUser(user); setFeedback(msgEl, `Signed in as ${user.name || user.email}.`, true); e.target.reset(); } catch (err) { setFeedback(msgEl, err.message, false); } }); logoutBtn.addEventListener('click', () => { setSignedInUser(null); setFeedback(document.getElementById('loginMsg'), 'Signed out.', true); }); document.getElementById('enquiryForm').addEventListener('submit', async e => { e.preventDefault(); const msgEl = document.getElementById('enquiryMsg'); const fd = new FormData(e.target); try { await api('api/enquiries', { method: 'POST', body: JSON.stringify(Object.fromEntries(fd.entries())) }); setFeedback(msgEl, 'Enquiry submitted.', true); e.target.reset(); await loadEnquiries(); } catch (err) { setFeedback(msgEl, err.message, false); } }); runPreview(); checkHealth(); loadSnippets(); loadEnquiries(); loadUsers(); </script> <script data-bera-wiring="1">
+(function () {
+'use strict';
+function beraHealth() { return fetch('api/health').then(function (r) { if (!r.ok) { throw new Error('offline'); } return r.json().catch(function () { return null; }); }); }
+function beraLoad_users() { return fetch('api/users').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_users(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_snippets() { return fetch('api/snippets').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_snippets(data) { return fetch('api/snippets', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_enquiries() { return fetch('api/enquiries').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_enquiries(data) { return fetch('api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLogin(data) { return fetch('api/users/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraRegister(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+var BERA_LOADERS = { "users": beraLoad_users, "snippets": beraLoad_snippets, "enquiries": beraLoad_enquiries };
+var BERA_CREATORS = { "users": beraCreate_users, "snippets": beraCreate_snippets, "enquiries": beraCreate_enquiries };
+var beraHealthCall = beraHealth;
+var beraLoginCall = beraLogin;
+var beraRegisterCall = beraRegister;
+var BERA_WIRING = {"health":true,"resources":[{"seg":"users","title":"Users","fields":[{"name":"name","type":"text","numeric":false},{"name":"email","type":"email","numeric":false},{"name":"password","type":"password","numeric":false},{"name":"phone","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"snippets","title":"Snippets","fields":[{"name":"title","type":"text","numeric":false},{"name":"html","type":"text","numeric":false},{"name":"css","type":"text","numeric":false},{"name":"js","type":"text","numeric":false},{"name":"ownerEmail","type":"email","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"enquiries","title":"Enquiries","fields":[{"name":"name","type":"text","numeric":false},{"name":"phone","type":"text","numeric":false},{"name":"message","type":"text","numeric":false}],"hasList":true,"hasCreate":true}],"auth":{"login":true,"register":true,"registerSeg":"users"}};
+
+function beraEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function beraItems(j) { if (Array.isArray(j)) return j; if (j && Array.isArray(j.items)) return j.items; if (j && Array.isArray(j.data)) return j.data; if (j && typeof j === 'object') return [j]; return []; }
+function beraMeta(el) { return String((el && el.id) || '') + ' ' + String((el && el.className) || ''); }
+function beraFindList(seg) {
+  var el = document.querySelector('[data-bera-list="' + seg + '"]');
+  if (el) return el;
+  el = document.getElementById(seg + '-list') || document.getElementById(seg);
+  if (el) return el;
+  try { el = document.querySelector('.' + seg + '-list'); } catch (e) { el = null; }
+  if (el) return el;
+  var tables = document.querySelectorAll('table');
+  for (var i = 0; i < tables.length; i++) {
+    if (beraMeta(tables[i]).toLowerCase().indexOf(seg) >= 0) { var tb = tables[i].querySelector('tbody'); if (tb) return tb; }
+  }
+  var tbs = document.querySelectorAll('tbody');
+  for (var j = 0; j < tbs.length; j++) {
+    var p = tbs[j].parentElement;
+    while (p && p !== document.body) { if (beraMeta(p).toLowerCase().indexOf(seg) >= 0) return tbs[j]; p = p.parentElement; }
+  }
+  return null;
+}
+function beraSection(seg, title) {
+  var s = document.querySelector('section[data-bera-auto="' + seg + '"]');
+  if (s) return s;
+  s = document.createElement('section');
+  s.setAttribute('data-bera-auto', seg);
+  s.innerHTML = '<h2>' + beraEsc(title) + '</h2><div data-bera-host="1"></div>';
+  document.body.appendChild(s);
+  return s;
+}
+function beraRender(res) {
+  var loader = BERA_LOADERS[res.seg];
+  if (!loader) return;
+  loader().then(function (j) {
+    var items = beraItems(j);
+    var host = beraFindList(res.seg);
+    if (!host) host = beraSection(res.seg, res.title).querySelector('[data-bera-host]');
+    if (!host) return;
+    var fields = res.fields.map(function (f) { return f.name; });
+    if (!fields.length && items.length) fields = Object.keys(items[0] || {});
+    if (host.tagName === 'TBODY') {
+      host.innerHTML = items.map(function (it) { return '<tr>' + fields.map(function (f) { return '<td>' + beraEsc(it ? it[f] : '') + '</td>'; }).join('') + '</tr>'; }).join('');
+    } else {
+      host.innerHTML = items.length ? items.map(function (it) { return '<div class="bera-item">' + fields.map(function (f) { return '<div><strong>' + beraEsc(f) + ':</strong> ' + beraEsc(it ? it[f] : '') + '</div>'; }).join('') + '</div>'; }).join('') : '<p>No items yet.</p>';
+    }
+  }).catch(function () {});
+}
+function beraFormValues(form, res) {
+  var data = {};
+  var numeric = {};
+  if (res) res.fields.forEach(function (f) { if (f.numeric) numeric[f.name] = true; });
+  var fd = new FormData(form);
+  fd.forEach(function (v, k) { if (typeof v === 'string') data[k] = (numeric[k] && v !== '' && !isNaN(Number(v))) ? Number(v) : v; });
+  return data;
+}
+function beraSay(form, msg, ok) {
+  var el = form.querySelector('[data-bera-status]');
+  if (!el && form.parentElement) {
+    var near = form.parentElement.querySelector('[data-bera-status]');
+    if (near && !near.closest('form')) el = near;
+  }
+  if (!el) { el = document.createElement('p'); el.setAttribute('data-bera-status', '1'); form.appendChild(el); }
+  el.textContent = msg;
+  el.style.color = ok ? 'green' : 'red';
+}
+function beraFindCreateForm(res) {
+  var f = document.querySelector('form[data-bera-form="' + res.seg + '"]') || document.getElementById(res.seg + '-form');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) {
+    var meta = (beraMeta(forms[i]) + ' ' + String(forms[i].getAttribute('action') || '')).toLowerCase();
+    if (meta.indexOf(res.seg) >= 0) return forms[i];
+  }
+  return null;
+}
+function beraBuildForm(res) {
+  var form = document.createElement('form');
+  form.setAttribute('data-bera-form', res.seg);
+  form.innerHTML = res.fields.map(function (f) { return '<label>' + beraEsc(f.name) + ' <input name="' + beraEsc(f.name) + '" type="' + f.type + '"></label> '; }).join('') + '<button type="submit">Save</button>';
+  return form;
+}
+function beraWireCreate(res, form) {
+  var create = BERA_CREATORS[res.seg];
+  if (!create || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    create(beraFormValues(form, res)).then(function () { beraSay(form, 'Saved', true); try { form.reset(); } catch (e) {} beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Save failed'), false); });
+  });
+}
+function beraFormMentions(form, re) {
+  var meta = (beraMeta(form) + ' ' + String(form.getAttribute('action') || '')).toLowerCase();
+  return re.test(meta);
+}
+function beraHasPassword(form) { return !!form.querySelector('input[type="password"]'); }
+function beraFindRegisterForm() {
+  var f = document.querySelector('form[data-bera-form="register"]') || document.getElementById('register-form') || document.getElementById('registerForm');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) { if (beraFormMentions(forms[i], /register|sign[-_ ]?up/) && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraFindLoginForm(registerForm) {
+  var f = document.querySelector('form[data-bera-form="login"]') || document.getElementById('login-form') || document.getElementById('loginForm');
+  if (f && f !== registerForm) return f;
+  var forms = document.querySelectorAll('form');
+  var i;
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i]) && beraFormMentions(forms[i], /login|sign[-_ ]?in/)) return forms[i]; }
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraAuthValues(form) {
+  var data = beraFormValues(form, null);
+  if (data.email === undefined || data.password === undefined) {
+    var inputs = form.querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      var type = String(inputs[i].getAttribute('type') || 'text').toLowerCase();
+      var hint = (String(inputs[i].name || '') + ' ' + String(inputs[i].id || '')).toLowerCase();
+      if (type === 'password' && data.password === undefined) data.password = inputs[i].value;
+      else if ((type === 'email' || /email|user/.test(hint)) && data.email === undefined) data.email = inputs[i].value;
+    }
+  }
+  return data;
+}
+function beraWireLogin(form) {
+  if (!beraLoginCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = beraAuthValues(form);
+    beraLoginCall(data).then(function (j) {
+      var user = (j && j.user) || j || {};
+      try { localStorage.setItem('beraUser', JSON.stringify(user)); } catch (e) {}
+      var who = user.email || data.email || user.name || '';
+      var els = document.querySelectorAll('[data-bera-auth-status], #auth-status');
+      for (var i = 0; i < els.length; i++) els[i].textContent = 'Signed in as ' + who;
+      beraSay(form, 'Signed in as ' + who, true);
+    }).catch(function (err) { beraSay(form, String((err && err.message) || err || 'Login failed'), false); });
+  });
+}
+function beraWireRegister(form, res) {
+  if (!beraRegisterCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    beraRegisterCall(beraFormValues(form, res)).then(function () { beraSay(form, 'Registered', true); try { form.reset(); } catch (e) {} if (res) beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Registration failed'), false); });
+  });
+}
+function beraSetHealth(ok) {
+  var els = document.querySelectorAll('[data-bera-health], #health, .health-badge, #health-status');
+  for (var i = 0; i < els.length; i++) els[i].textContent = ok ? 'Online' : 'Offline';
+}
+function beraInitHealth() {
+  if (!BERA_WIRING.health || !beraHealthCall) return;
+  beraHealthCall().then(function () { beraSetHealth(true); }).catch(function () { beraSetHealth(false); });
+}
+function beraInitLists() {
+  BERA_WIRING.resources.forEach(function (res) { if (res.hasList) beraRender(res); });
+}
+function beraInitForms() {
+  var registerForm = BERA_WIRING.auth.register ? beraFindRegisterForm() : null;
+  BERA_WIRING.resources.forEach(function (res) {
+    if (!res.hasCreate) return;
+    var form = beraFindCreateForm(res);
+    if (form && registerForm && form === registerForm) form = null;
+    if (!form) {
+      if (BERA_WIRING.auth.registerSeg === res.seg) return;
+      form = beraBuildForm(res);
+      beraSection(res.seg, res.title).appendChild(form);
+    }
+    beraWireCreate(res, form);
+  });
+}
+function beraInitAuth() {
+  var need = BERA_WIRING.auth;
+  if (!need.login && !need.register) return;
+  var usersRes = null;
+  BERA_WIRING.resources.forEach(function (r) { if (r.seg === need.registerSeg) usersRes = r; });
+  var registerForm = need.register ? beraFindRegisterForm() : null;
+  var loginForm = need.login ? beraFindLoginForm(registerForm) : null;
+  if ((need.register && !registerForm) || (need.login && !loginForm)) {
+    var sec = document.querySelector('section[data-bera-auto="auth"]');
+    if (!sec) { sec = document.createElement('section'); sec.setAttribute('data-bera-auto', 'auth'); sec.innerHTML = '<h2>Account</h2>'; document.body.appendChild(sec); }
+    if (need.register && !registerForm) {
+      registerForm = beraBuildForm(usersRes || { seg: 'register', title: 'Register', fields: [{ name: 'name', type: 'text', numeric: false }, { name: 'email', type: 'email', numeric: false }, { name: 'password', type: 'password', numeric: false }] });
+      registerForm.setAttribute('data-bera-form', 'register');
+      sec.appendChild(registerForm);
+    }
+    if (need.login && !loginForm) {
+      loginForm = document.createElement('form');
+      loginForm.setAttribute('data-bera-form', 'login');
+      loginForm.innerHTML = '<label>email <input name="email" type="email"></label> <label>password <input name="password" type="password"></label> <button type="submit">Login</button>';
+      sec.appendChild(loginForm);
+    }
+  }
+  if (registerForm && need.register) beraWireRegister(registerForm, usersRes);
+  if (loginForm && need.login) beraWireLogin(loginForm);
+}
+function beraInit() {
+  try { beraInitHealth(); } catch (e) {}
+  try { beraInitLists(); } catch (e) {}
+  try { beraInitForms(); } catch (e) {}
+  try { beraInitAuth(); } catch (e) {}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beraInit); else beraInit();
+
+})();
+</script>
+</body> </html>
