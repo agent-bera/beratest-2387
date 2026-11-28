@@ -1,0 +1,13 @@
+{
+  "name": "beratest-2387",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An online code playground with a dark developer theme. Users can write HTML, CSS, and JS in the browser, see a live preview, save snippets, and submit enquiries.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
